@@ -51,8 +51,20 @@
 .support-handle{font-size:12px;color:#d4f3df;margin-top:3px}
 .support-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:#229ED9;color:white;font-weight:800;font-size:13px;padding:12px 16px;border-radius:12px;transition:transform .2s}
 .support-link:hover{transform:translateY(-2px)}
+.support-btns{display:flex;gap:10px;flex-wrap:wrap}
+.support-link.channel{background:#fff;color:#1b7fb3}
+@media(max-width:700px){.support-btns{justify-content:center;width:100%}}
 @media(max-width:700px){.support-card{justify-content:center}.support-copy{width:100%;justify-content:center}}
 
+.support-menu{position:relative}
+.support-link{border:0;cursor:pointer;font-family:inherit}
+.support-options{display:none;position:absolute;right:0;top:calc(100% + 8px);min-width:230px;background:#fff;border-radius:14px;padding:6px;box-shadow:0 14px 40px rgba(0,25,12,.4);z-index:10;text-align:left}
+.support-options.open{display:block}
+.support-options a{display:block;text-decoration:none;padding:11px 14px;border-radius:10px;color:#173a20}
+.support-options a:hover{background:#e8f7ee}
+.support-options b{display:block;font-size:14px}
+.support-options small{display:block;font-size:12px;color:#5b7a66;margin-top:2px}
+@media(max-width:700px){.support-menu{width:100%}.support-menu .support-link{width:100%;justify-content:center}.support-options{left:0;right:0;min-width:0}}
 </style>
 </head>
 <body>
@@ -69,7 +81,7 @@
         <div class="eyebrow">Simple. Fast. Convenient.</div>
         <h1>Welcome to <span>JUSTPAY</span></h1>
         <p class="desc">Get the JUSTPAY app on your Android device. Tap the button below to download the APK directly.</p>
-        <a class="download" href="JUSTPAY.apk" download>
+        <a class="download" href="https://github.com/justpay01/justpay-app/releases/latest/download/JUSTPAY.apk" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
           Download APK
         </a>
@@ -82,7 +94,13 @@
     </div>
     <div><div class="support-title">Need Help? We're Here!</div><div class="support-handle">@JustPAY_Customer_Support</div></div>
   </div>
-  <a class="support-link" href="https://t.me/JustPAY_Customer_Support" target="_blank" rel="noopener noreferrer">Contact Support ↗</a>
+  <div class="support-menu">
+    <button type="button" class="support-link" id="supportBtn" aria-expanded="false">Contact Support ▾</button>
+    <div class="support-options" id="supportOptions">
+      <a href="https://t.me/JustPAY_Customer_Support" target="_blank" rel="noopener noreferrer"><b>Customer Support</b><small>@JustPAY_Customer_Support</small></a>
+      <a href="https://t.me/justpay9999" target="_blank" rel="noopener noreferrer"><b>Support Channel</b><small>t.me/justpay9999</small></a>
+    </div>
+  </div>
 </div>
 
 <p class="note">After downloading, open the APK file to install. If Android asks, allow installation from this source. Only install apps you trust.</p>
@@ -91,5 +109,10 @@
     <footer>© <span id="year"></span> JUSTPAY. All rights reserved.</footer>
   </main>
   <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script>
+(function(){var b=document.getElementById('supportBtn'),m=document.getElementById('supportOptions');
+b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+document.addEventListener('click',function(){m.classList.remove('open');b.setAttribute('aria-expanded',false)});})();
+</script>
 </body>
 </html>
