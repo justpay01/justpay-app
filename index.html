@@ -81,7 +81,8 @@
         <div class="eyebrow">Simple. Fast. Convenient.</div>
         <h1>Welcome to <span>JUSTPAY</span></h1>
         <p class="desc">Get the JUSTPAY app on your Android device. Tap the button below to download the APK directly.</p>
-        <a class="download" href="https://github.com/justpay01/justpay-app/releases/latest/download/JUSTPAY.apk" download>
+        <div id="inviteNote" style="display:none;margin:0 0 14px;font-weight:700;color:#0a7d4f"></div>
+        <a class="download" id="dlBtn" href="https://github.com/justpay01/justpay-app/releases/latest/download/JUSTPAY.apk" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
           Download APK
         </a>
@@ -113,6 +114,24 @@
 (function(){var b=document.getElementById('supportBtn'),m=document.getElementById('supportOptions');
 b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 document.addEventListener('click',function(){m.classList.remove('open');b.setAttribute('aria-expanded',false)});})();
+</script>
+<script>
+(function(){
+  var raw=(location.search+'&'+(location.hash.split('?')[1]||''));
+  var m=raw.match(/[?&](?:invite|ref)=([A-Za-z0-9]{3,12})/);
+  var code=m?m[1].toUpperCase():'';
+  if(!code)return;
+  var n=document.getElementById('inviteNote');
+  n.textContent='Invited with code '+code+' - it will be filled in automatically after you install the app.';
+  n.style.display='block';
+  document.getElementById('dlBtn').addEventListener('click',function(){
+    var t='JUSTPAY_REF:'+code;
+    try{navigator.clipboard.writeText(t)}catch(e){
+      var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();
+      try{document.execCommand('copy')}catch(_){}document.body.removeChild(a);
+    }
+  });
+})();
 </script>
 </body>
 </html>
